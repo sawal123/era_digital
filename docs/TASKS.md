@@ -30,6 +30,21 @@ Status yang digunakan: `TODO` → `IN PROGRESS` → `BLOCKED` / `REVIEW` → `DO
 | BUG-008 | Membatasi saldo digital tersedia terhadap modal disetor dan mengoreksi saldo lama melalui ledger | DONE | High | — |
 | HELP-001 | Melengkapi panduan AI POS Kasir dan menyeragamkan istilah Modal Aktual Mitra | DONE | High | [4cca6d9](https://github.com/sawal123/era_digital/commit/4cca6d9) |
 | UI-011 | Halaman akses API key eksternal untuk Undangan Cetak dan panduan chatbot | DONE | Medium | [4cca6d9](https://github.com/sawal123/era_digital/commit/4cca6d9) |
+| BUG-009 | Nota pelanggan semua periode tersedia pada dropdown alokasi pengeluaran | DONE | Medium | — |
+
+## BUG-009
+
+- Root cause: `ExpenseController::index()` memuat hanya 200 transaksi terbaru
+  (`latest()` + `limit(200)`) untuk dropdown "Nota / Pelanggan", sehingga nota
+  dari bulan/tahun sebelumnya tidak dapat dicari atau dipilih saat mencatat
+  pengeluaran HPP pesanan.
+- Perubahan: batas 200 dihapus agar seluruh nota tersedia di dropdown, konsisten
+  dengan halaman laporan yang memuat semua transaksi.
+- Validasi: regression test `ExpenseTransactionOptionsTest` (202 transaksi, nota
+  tahun lama wajib ada di props) gagal sebelum perbaikan dan lulus sesudahnya;
+  `ExpenseAllocationTest` 23 test lulus; Pint kedua file lulus.
+- Keterbatasan: perubahan backend saja; perilaku dropdown frontend tidak diubah
+  sehingga pencarian tetap client-side. Detail: [BUG-009](bugs/2026-12-14-nota-semua-periode-pengeluaran.md).
 
 ## UI-011
 

@@ -58,7 +58,6 @@ class ExpenseController extends Controller
                 'items.printVendor:id,name',
             ])
             ->latest()
-            ->limit(200)
             ->get();
 
         return Inertia::render('Expenses/Index', [
