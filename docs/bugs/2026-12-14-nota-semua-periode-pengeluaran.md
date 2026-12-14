@@ -1,6 +1,6 @@
 # BUG-009 — Nota pelanggan lama tidak muncul di dropdown alokasi pengeluaran
 
-Status: `DONE` · Prioritas: Medium · Commit/PR: —
+Status: `DONE` · Prioritas: Medium · Commit/PR: [b8bd66e](https://github.com/sawal123/era_digital/commit/b8bd66e)
 
 ## Gejala dan reproduksi
 
